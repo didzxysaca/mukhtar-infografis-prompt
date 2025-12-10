@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografis Prompt Engineering - Few Short vs Long Prompt</title>
+  <meta name="description" content="Pelajari perbedaan antara Few Short Prompt dan Long Prompt untuk memaksimalkan hasil dari AI. Infografis lengkap dengan contoh-contoh praktis.">
+  <meta name="author" content="MIFTAKHUL MUKHTAR">
+  <meta name="keywords" content="prompt engineering, Few Short prompt, long prompt, AI, machine learning, tutorial">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --background: hsl(0, 15%, 8%);
+      --foreground: hsl(0, 10%, 95%);
+      --card: hsl(0, 20%, 12%);
+      --primary: hsl(0, 85%, 55%);
+      --primary-light: hsl(0, 90%, 65%);
+      --secondary: hsl(340, 85%, 60%);
+      --accent: hsl(10, 100%, 70%);
+      --muted: hsl(0, 15%, 60%);
+      --border: hsl(0, 20%, 25%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(ellipse at top, hsl(0, 40%, 12%) 0%, hsl(0, 25%, 6%) 50%, hsl(0, 20%, 4%) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--foreground);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, hsla(0, 100%, 50%, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, hsla(340, 100%, 45%, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, hsla(10, 100%, 55%, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Animated particles */
+    .particle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      animation: float-particle 15s infinite;
+    }
+
+    .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { left: 30%; animation-delay: 3s; }
+    .particle:nth-child(3) { left: 50%; animation-delay: 6s; }
+    .particle:nth-child(4) { left: 70%; animation-delay: 9s; }
+    .particle:nth-child(5) { left: 90%; animation-delay: 12s; }
+
+    @keyframes float-particle {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-100px) scale(1); opacity: 0; }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 30px hsla(0, 100%, 55%, 0.2), 0 0 60px hsla(0, 100%, 55%, 0.1); }
+      50% { box-shadow: 0 0 40px hsla(0, 100%, 55%, 0.3), 0 0 80px hsla(0, 100%, 55%, 0.15); }
+    }
+
+    /* Glass morphism */
+    .glass {
+      background: linear-gradient(135deg, 
+        hsla(0, 25%, 15%, 0.7) 0%, 
+        hsla(0, 20%, 12%, 0.6) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid hsla(0, 100%, 55%, 0.15);
+      border-radius: 24px;
+      box-shadow: 
+        0 8px 32px hsla(0, 0%, 0%, 0.4),
+        inset 0 1px 0 hsla(0, 100%, 70%, 0.1);
+    }
+
+    .glass-strong {
+      background: linear-gradient(135deg, 
+        hsla(0, 30%, 18%, 0.85) 0%, 
+        hsla(0, 25%, 14%, 0.75) 100%);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1.5px solid hsla(0, 100%, 60%, 0.25);
+      border-radius: 20px;
+      box-shadow: 
+        0 12px 40px hsla(0, 0%, 0%, 0.5),
+        inset 0 1px 0 hsla(0, 100%, 70%, 0.15);
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, 
+        hsl(0, 85%, 60%) 0%, 
+        hsl(10, 100%, 70%) 40%, 
+        hsl(340, 100%, 65%) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--primary-light);
+      position: relative;
+    }
+
+    .badge::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .badge svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent);
+      filter: drop-shadow(0 0 8px var(--accent));
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    header > p {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .highlight-primary { 
+      color: var(--primary); 
+      font-weight: 700;
+    }
+
+    .highlight-secondary { 
+      color: var(--secondary); 
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      font-size: 1.125rem;
+      color: var(--muted);
+    }
+
+    /* Intro Card */
+    .intro-card {
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      animation: glow-pulse 4s ease-in-out infinite;
+    }
+
+    .intro-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, hsla(0, 100%, 55%, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .intro-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px hsla(0, 85%, 55%, 0.3);
+    }
+
+    .intro-icon svg {
+      width: 28px;
+      height: 28px;
+      color: white;
+    }
+
+    .intro-title h2 {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .intro-text {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .intro-text strong {
+      color: var(--foreground);
+      font-weight: 700;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+      }
+    }
+
+    .prompt-card {
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .prompt-card::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 20px;
+      padding: 2px;
+      background: linear-gradient(135deg, transparent 0%, var(--primary) 50%, transparent 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .prompt-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .prompt-card:hover::after {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid hsla(0, 100%, 60%, 0.15);
+    }
+
+    .card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .card-icon.red {
+      background: linear-gradient(135deg, hsl(0, 85%, 55%), hsl(10, 100%, 60%));
+      box-shadow: 0 12px 32px hsla(0, 85%, 55%, 0.4);
+    }
+
+    .card-icon.purple {
+      background: linear-gradient(135deg, hsl(340, 85%, 60%), hsl(330, 85%, 65%));
+      box-shadow: 0 12px 32px hsla(340, 85%, 60%, 0.4);
+    }
+
+    .card-icon svg {
+      width: 32px;
+      height: 32px;
+      color: white;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .card-title-group h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card-title-group h3.red { color: var(--primary-light); }
+    .card-title-group h3.purple { color: var(--secondary); }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-description {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-description strong {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+
+    .feature-block {
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .feature-block::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 4px;
+    }
+
+    .feature-block.red {
+      background: hsla(0, 85%, 55%, 0.08);
+    }
+
+    .feature-block.red::before {
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+    }
+
+    .feature-block.purple {
+      background: hsla(340, 85%, 60%, 0.08);
+    }
+
+    .feature-block.purple::before {
+      background: linear-gradient(180deg, var(--secondary), var(--primary));
+    }
+
+    .feature-block h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-block.red h4 { color: var(--primary-light); }
+    .feature-block.purple h4 { color: var(--secondary); }
+
+    .feature-block h4 svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .feature-block ul {
+      list-style: none;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .feature-block ul li {
+      padding-left: 0.5rem;
+    }
+
+    .example-section {
+      margin-top: 1.5rem;
+    }
+
+    .example-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .example-header.red { color: var(--primary-light); }
+    .example-header.purple { color: var(--secondary); }
+
+    .example-header svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .code-box {
+      padding: 1.25rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      border-radius: 12px;
+      background: hsla(0, 0%, 0%, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      padding: 1px;
+      background: linear-gradient(135deg, hsla(0, 85%, 55%, 0.3), hsla(340, 85%, 60%, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .code-box .tag {
+      display: block;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .code-box.red .tag { color: var(--primary-light); }
+    .code-box.purple .tag { color: var(--secondary); }
+
+    /* Table */
+    .table-wrapper {
+      padding: 2.5rem;
+      overflow-x: auto;
+    }
+
+    .comparison-table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .comparison-table thead th {
+      padding: 1rem 1.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: left;
+      border-bottom: 2px solid hsla(0, 100%, 60%, 0.2);
+      color: var(--muted);
+    }
+
+    .comparison-table thead th:nth-child(2) {
+      color: var(--primary-light);
+      text-align: center;
+    }
+
+    .comparison-table thead th:nth-child(3) {
+      color: var(--secondary);
+      text-align: center;
+    }
+
+    .comparison-table tbody td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid hsla(0, 100%, 60%, 0.1);
+    }
+
+    .comparison-table tbody td:first-child {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .comparison-table tbody td:not(:first-child) {
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Tips Section */
+    .tips-box {
+      position: relative;
+      padding: 3px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--secondary) 100%);
+    }
+
+    .tips-inner {
+      background: var(--card);
+      border-radius: 21px;
+      padding: 2.5rem;
+    }
+
+    .tips-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .tips-header svg {
+      width: 32px;
+      height: 32px;
+      color: var(--accent);
+      filter: drop-shadow(0 0 12px var(--accent));
+    }
+
+    .tips-header h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .tips-list {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .tips-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tip {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .tip-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .tip-num.n1 { 
+      background: hsla(0, 85%, 55%, 0.2); 
+      color: var(--primary); 
+      box-shadow: 0 0 20px hsla(0, 85%, 55%, 0.3);
+    }
+    .tip-num.n2 { 
+      background: hsla(10, 100%, 65%, 0.2); 
+      color: var(--primary-light); 
+      box-shadow: 0 0 20px hsla(10, 100%, 65%, 0.3);
+    }
+    .tip-num.n3 { 
+      background: hsla(340, 100%, 70%, 0.2); 
+      color: var(--accent); 
+      box-shadow: 0 0 20px hsla(340, 100%, 70%, 0.3);
+    }
+    .tip-num.n4 { 
+      background: hsla(330, 85%, 60%, 0.2); 
+      color: var(--secondary); 
+      box-shadow: 0 0 20px hsla(330, 85%, 60%, 0.3);
+    }
+
+    .tip span:last-child {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid hsla(0, 100%, 60%, 0.1);
+    }
+
+    .author-card {
+      display: inline-block;
+      padding: 2rem 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .author-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .author-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .author-class {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 2rem 1rem;
+      }
+      
+      .intro-card, .prompt-card, .table-wrapper, .tips-inner {
+        padding: 1.5rem;
+      }
+
+      .author-card {
+        padding: 1.5rem 2rem;
+      }
+    }
+
+    /* Scroll fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated particles -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="glass badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span>INFOGRAFIS PROMPT ENGINEERING</span>
+      </div>
+      <h1>
+        <span class="gradient-text">Seni Mengarahkan AI</span><br>
+        <span>melalui Prompt yang Efektif</span>
+      </h1>
+      <p>
+        Pelajari perbedaan fundamental antara <span class="highlight-primary">Few Short Prompt</span> dan 
+        <span class="highlight-secondary">Long Prompt</span> untuk mengoptimalkan hasil AI
+      </p>
+    </header>
+
+    <!-- Introduction -->
+    <section>
+      <div class="glass-strong intro-card fade-in">
+        <div class="intro-content">
+          <div class="intro-title">
+            <div class="intro-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <h2>Pengertian Prompt</h2>
+          </div>
+          <p class="intro-text">
+            <strong>Prompt</strong> adalah perintah atau instruksi yang diberikan kepada model AI untuk menghasilkan respons yang diinginkan. 
+            Kualitas prompt secara langsung mempengaruhi kualitas output yang dihasilkan. Prompt yang jelas, terstruktur, dan 
+            informatif akan menghasilkan jawaban yang lebih relevan dan akurat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section>
+      <div class="section-header">
+        <h2 class="gradient-text">Perbandingan Metode</h2>
+        <p>Dua pendekatan utama dalam merancang prompt</p>
+      </div>
+      
+      <div class="cards-grid">
+        <!-- Few Short Prompt Card -->
+        <div class="glass-strong prompt-card fade-in">
+          <div class="card-top">
+            <div class="card-icon red">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="card-title-group">
+              <h3 class="red">Few Short Prompt</h3>
+              <p class="card-subtitle">Pendekatan Ringkas & Langsung</p>
+            </div>
+          </div>
+          
+          <p class="card-description">
+            <strong>Few Short Prompt</strong> adalah teknik memberikan instruksi singkat dan langsung tanpa detail berlebihan. 
+            Ideal untuk pertanyaan sederhana atau ketika AI sudah memiliki konteks yang cukup.
+          </p>
+          
+          <div class="feature-block red">
+            <h4>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Ciri Khas
+            </h4>
+            <ul>
+              <li>• Singkat dan padat</li>
+              <li>• Konteks minimal</li>
+              <li>• Cepat dibuat</li>
+              <li>• Output kurang spesifik</li>
+            </ul>
+          </div>
+
+          <div class="example-section">
+            <h4 class="example-header red">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              Contoh Prompt #2
+            </h4>
+            <div class="code-box red">
+              <p>Jelaskan konsep machine learning.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Long Prompt Card -->
+        <div class="glass-strong prompt-card fade-in">
+          <div class="card-top">
+            <div class="card-icon purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <div class="card-title-group">
+              <h3 class="purple">Long Prompt</h3>
+              <p class="card-subtitle">Pendekatan Terstruktur & Rinci</p>
+            </div>
+          </div>
+          
+          <p class="card-description">
+            <strong>Long Prompt</strong> adalah teknik memberikan instruksi yang detail dan kontekstual, 
+            mencakup persona, tujuan, audiens, format, dan parameter spesifik untuk hasil yang lebih presisi.
+          </p>
+          
+          <div class="feature-block purple">
+            <h4>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Komponen Kunci
+            </h4>
+            <ul>
+              <li>• <strong>Persona</strong> - Peran AI</li>
+              <li>• <strong>Tujuan</strong> - Target yang jelas</li>
+              <li>• <strong>Audiens</strong> - Target pembaca</li>
+              <li>• <strong>Format</strong> - Struktur output</li>
+            </ul>
+          </div>
+
+          <div class="example-section">
+            <h4 class="example-header purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              Contoh Prompt #1
+            </h4>
+            <div class="code-box purple">
+              <span class="tag">Konteks Lengkap:</span>
+              <p>Sebagai seorang social media specialist yang ahli dalam konten viral, buatkan 3 caption Instagram untuk coffee shop. 
+              Target audiens: anak muda usia 18-25 tahun. Gunakan bahasa casual, tambahkan emoji relevan, dan sertakan call-to-action. 
+              Maksimal 150 karakter per caption.</p>
+            </div>
+
+            <h4 class="example-header purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              Contoh Prompt #2
+            </h4>
+            <div class="code-box purple">
+              <span class="tag">Instruksi Terstruktur:</span>
+              <p>Bertindaklah sebagai guru SMA yang menjelaskan konsep kepada siswa pemula. 
+              Jelaskan apa itu machine learning dengan bahasa sederhana. 
+              Sertakan: 1) Definisi singkat, 2) Analogi sehari-hari, 3) Contoh aplikasi, 
+              4) Kesimpulan 2 kalimat. Hindari jargon teknis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section>
+      <div class="glass-strong table-wrapper fade-in">
+        <div class="section-header">
+          <h2 class="gradient-text">Tabel Perbandingan</h2>
+        </div>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Few Short Prompt</th>
+              <th>Long Prompt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Panjang</td>
+              <td>1-2 kalimat</td>
+              <td>Beberapa paragraf</td>
+            </tr>
+            <tr>
+              <td>Konteks</td>
+              <td>Minimal</td>
+              <td>Kaya & Terperinci</td>
+            </tr>
+            <tr>
+              <td>Persona</td>
+              <td>Tidak ditentukan</td>
+              <td>Peran spesifik</td>
+            </tr>
+            <tr>
+              <td>Akurasi Hasil</td>
+              <td>Bervariasi</td>
+              <td>Lebih terfokus</td>
+            </tr>
+            <tr>
+              <td>Cocok Untuk</td>
+              <td>Tugas sederhana</td>
+              <td>Tugas kompleks</td>
+            </tr>
+            <tr>
+              <td>Waktu Menulis</td>
+              <td>Sangat cepat</td>
+              <td>Lebih lama</td>
+            </tr>
+            <tr>
+              <td>Konsistensi</td>
+              <td>Kurang konsisten</td>
+              <td>Lebih konsisten</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section>
+      <div class="tips-box fade-in">
+        <div class="tips-inner">
+          <div class="tips-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <h3 class="gradient-text">Tips Membuat Prompt Efektif</h3>
+          </div>
+          <div class="tips-list">
+            <div class="tip">
+              <span class="tip-num n1">1</span>
+              <span>Tentukan persona atau peran yang diinginkan agar AI menyesuaikan gaya komunikasinya</span>
+            </div>
+            <div class="tip">
+              <span class="tip-num n2">2</span>
+              <span>Jelaskan konteks, tujuan, dan target audiens dengan detail untuk hasil yang relevan</span>
+            </div>
+            <div class="tip">
+              <span class="tip-num n3">3</span>
+              <span>Berikan parameter seperti panjang teks, format output, dan gaya bahasa yang diinginkan</span>
+            </div>
+            <div class="tip">
+              <span class="tip-num n4">4</span>
+              <span>Gunakan contoh konkret untuk memandu AI menghasilkan output yang lebih akurat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="glass-strong author-card">
+        <p class="author-label">Dibuat Oleh</p>
+        <h3 class="author-name gradient-text">MIFTAKHUL MUKHTAR (16)</h3>
+        <p class="author-class">X TPM 2</p>
+      </div>
+      <p class="copyright">© 2025 Infografis Prompt Engineering. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Intersection Observer for fade-in animation
+    document.addEventListener('DOMContentLoaded', function() {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
